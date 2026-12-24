@@ -1,0 +1,22 @@
+name: extract
+on:
+  push:
+    paths:
+      - '.github/workflows/extract.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak pastel CBT Perikanan ke root
+        run: |
+          python3 -c "import zipfile; zipfile.ZipFile('cbt-perikanan-github-pastel-update.zip').extractall('.')"
+          rm -f cbt-perikanan-github-pastel-update.zip
+          rm -rf .github/workflows/extract.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Ekstrak pastel CBT Perikanan ke root'
+          git push
